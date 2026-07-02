@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RETRO HOUSE BARBER SHOP — Łódź, ul. Długosza 21/23</title>
+<meta name="description" content="RETRO HOUSE BARBER SHOP w Łodzi, ul. ks. Jana Długosza 21/23. Fryzjer w prawdziwym stylu retro — klasyczna atmosfera tradycyjnego barbera i nowoczesne podejście. Strzyżenie, broda, unikatowa usługa Tata + Syn. Rezerwuj online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Yellowtail&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#efe4cb;
+    --cream-2:#e6d8b8;
+    --paper:#f6eed9;
+    --navy:#182634;
+    --navy-2:#20344a;
+    --navy-3:#101b26;
+    --bordo:#8c2630;
+    --bordo-2:#a83540;
+    --wood:#33241a;
+    --brass:#b98a3e;
+    --brass-2:#d8ab5a;
+    --ink:#20180f;
+    --muted:#6a5c48;
+    --muted-cream:rgba(239,228,203,.72);
+    --line:rgba(32,24,15,.2);
+    --line-cream:rgba(239,228,203,.2);
+    --maxw:1160px;
+    --pole:repeating-linear-gradient(-45deg,var(--bordo) 0 14px,var(--cream) 14px 28px,var(--navy-2) 28px 42px,var(--cream) 42px 56px);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Barlow',system-ui,sans-serif;
+    font-weight:400;
+    font-size:1.04rem;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:.005em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  section{padding:92px 24px}
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .script{font-family:'Yellowtail',cursive;font-weight:400}
+
+  .label{
+    font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;
+    letter-spacing:.26em;text-transform:uppercase;font-size:.76rem;
+    color:var(--bordo);display:inline-flex;align-items:center;gap:14px;margin-bottom:16px;
+  }
+  .label::before{content:"★";color:var(--brass);font-size:.7rem;letter-spacing:0}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;
+    padding:16px 34px;border:2px solid var(--bordo);
+    background:var(--bordo);color:var(--paper);cursor:pointer;transition:.25s ease;
+    box-shadow:0 4px 0 var(--navy-3);
+  }
+  .btn:hover{background:var(--bordo-2);border-color:var(--bordo-2);transform:translateY(-2px);box-shadow:0 6px 0 var(--navy-3)}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:var(--brass);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .btn-ghost:hover{background:var(--brass);color:var(--navy-3);border-color:var(--brass)}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 26px;transition:.3s ease;border-bottom:3px solid transparent;
+  }
+  header.scrolled{background:var(--navy);border-bottom-color:var(--brass);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+  header.scrolled .brand .bt b,header.scrolled nav.top a{color:var(--cream)}
+  header.scrolled nav.top a:hover{color:var(--brass-2)}
+  header.scrolled .burger span{background:var(--cream)}
+  .brand{display:flex;align-items:center;gap:13px}
+  .emblem{
+    width:46px;height:46px;flex:none;border-radius:50%;
+    background:var(--navy);border:2px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    font-family:'Alfa Slab One',serif;font-size:1.1rem;color:var(--brass-2);
+  }
+  .emblem::after{content:"";position:absolute;inset:3px;border:1px solid var(--line-cream);border-radius:50%}
+  .brand .bt{line-height:1.02}
+  .brand .bt b{font-family:'Alfa Slab One',serif;font-weight:400;font-size:1.02rem;letter-spacing:.02em;display:block;color:var(--navy)}
+  .brand .bt small{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:.6rem;color:var(--bordo)}
+  nav.top{display:flex;gap:28px;align-items:center}
+  nav.top a{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;color:var(--navy);transition:.2s}
+  nav.top a:hover{color:var(--bordo)}
+  .nav-cta{padding:9px 20px;font-size:.72rem;box-shadow:0 3px 0 var(--navy-3)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:25px;height:2px;background:var(--navy);transition:.3s}
+
+  .hero{
+    min-height:100vh;display:flex;align-items:center;position:relative;
+    padding:130px 44px 84px;
+    background:
+      radial-gradient(130% 90% at 50% 0%, rgba(217,171,90,.1), transparent 55%),
+      linear-gradient(180deg,var(--navy) 0%, var(--navy-3) 100%);
+    color:var(--cream);overflow:hidden;
+  }
+  .hero .pole{position:absolute;top:0;bottom:0;width:18px;background:var(--pole);background-size:100% 80px;animation:spin 2.4s linear infinite;box-shadow:0 0 0 2px var(--navy-3),0 0 20px rgba(0,0,0,.4);opacity:.9}
+  .hero .pole.l{left:0}
+  .hero .pole.r{right:0}
+  @keyframes spin{to{background-position:0 80px}}
+  @media(prefers-reduced-motion:reduce){.hero .pole{animation:none}}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 5px);
+    mix-blend-mode:multiply;
+  }
+  .hero-inner{position:relative;z-index:3;max-width:960px;margin:0 auto;width:100%;text-align:center}
+  .hero .kicker{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;letter-spacing:.34em;text-transform:uppercase;font-size:.8rem;color:var(--brass-2);margin-bottom:12px}
+  .hero .kicker span{display:inline-block;padding:0 14px;position:relative}
+  .hero .script-top{font-family:'Yellowtail',cursive;font-size:clamp(1.8rem,5vw,3rem);color:var(--brass-2);line-height:1;transform:rotate(-3deg);margin-bottom:6px}
+  .hero h1{font-size:clamp(2.9rem,8.5vw,6rem);color:var(--cream);text-shadow:3px 3px 0 var(--bordo),6px 6px 0 rgba(0,0,0,.35);margin-bottom:22px}
+  .hero p.lead{color:var(--muted-cream);max-width:52ch;margin:0 auto 34px;font-size:1.16rem}
+  .hero-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .hero-est{margin-top:36px;display:inline-flex;align-items:center;gap:16px;color:var(--brass-2);font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+  .hero-est::before,.hero-est::after{content:"";width:40px;height:2px;background:var(--brass)}
+
+  .stripe-bar{height:16px;background:var(--pole);background-size:auto 100%}
+
+  #uslugi{background:var(--cream);position:relative}
+  .sec-head{max-width:660px;margin-bottom:50px}
+  .sec-head .script{color:var(--bordo);font-size:1.6rem;transform:rotate(-2deg);display:inline-block;margin-bottom:2px}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.3rem);color:var(--navy);margin-bottom:14px}
+  .sec-head p{color:var(--muted)}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+
+  .menu-board{
+    background:var(--navy);color:var(--cream);
+    border:3px solid var(--brass);position:relative;padding:14px;
+    box-shadow:0 20px 50px rgba(16,27,38,.35);
+  }
+  .menu-board::before{content:"";position:absolute;inset:8px;border:1px solid var(--line-cream);pointer-events:none}
+  .menu-inner{padding:30px 34px}
+  .svc{
+    display:grid;grid-template-columns:auto 1fr auto;gap:16px 20px;align-items:baseline;
+    padding:20px 0;border-bottom:1px dashed rgba(239,228,203,.28);
+  }
+  .svc:last-child{border-bottom:0}
+  .svc-idx{font-family:'Alfa Slab One',serif;font-size:1rem;color:var(--brass-2);min-width:30px}
+  .svc-left h3{font-family:'Alfa Slab One',serif;font-size:1.2rem;color:var(--cream);font-weight:400;letter-spacing:.01em}
+  .svc-left p{color:var(--muted-cream);font-size:.95rem;margin-top:2px}
+  .svc-right{text-align:right;white-space:nowrap}
+  .svc-price{font-family:'Alfa Slab One',serif;font-size:1.35rem;color:var(--brass-2)}
+  .svc-time{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-cream);margin-top:2px}
+  .price-note{margin-top:26px;text-align:center;color:var(--muted);font-size:.94rem;font-style:italic}
+
+  .feature{
+    margin-top:30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--bordo),#6f1c25);
+    border:3px solid var(--brass);color:var(--cream);
+    display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;
+    padding:30px 34px;box-shadow:0 16px 40px rgba(140,38,48,.3);
+  }
+  .feature::after{content:"";position:absolute;top:0;right:0;bottom:0;width:16px;background:var(--pole);background-size:100% 70px;opacity:.85}
+  .feature .fbadge{
+    font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    font-size:.72rem;color:var(--navy-3);background:var(--brass-2);padding:6px 14px;border-radius:2px;
+    position:absolute;top:16px;left:34px;
+  }
+  .feature .ficon{width:66px;height:66px;flex:none;border:2px solid var(--brass-2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+  .feature .fbody{padding-top:14px}
+  .feature .fbody .script{color:var(--brass-2);font-size:1.7rem;line-height:1;display:block;transform:rotate(-2deg)}
+  .feature .fbody h3{font-family:'Alfa Slab One',serif;font-size:1.6rem;color:var(--cream);margin:2px 0 6px}
+  .feature .fbody p{color:rgba(239,228,203,.85);font-size:.98rem;max-width:44ch}
+  .feature .fprice{text-align:right;white-space:nowrap;position:relative;z-index:2;padding-right:12px}
+  .feature .fprice b{font-family:'Alfa Slab One',serif;font-size:1.2rem;color:var(--brass-2);display:block}
+  .feature .fprice span{font-size:.8rem;color:rgba(239,228,203,.8);text-transform:uppercase;letter-spacing:.08em}
+
+  #o-salonie{background:var(--paper);border-top:3px solid var(--brass);border-bottom:3px solid var(--brass)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .about-text h2{font-size:clamp(2.2rem,5vw,3.3rem);color:var(--navy);margin-bottom:20px}
+  .about-text .script{color:var(--bordo);font-size:1.7rem;transform:rotate(-2deg);display:inline-block;margin-bottom:2px}
+  .about-text p{color:var(--muted);margin-bottom:18px}
+  .about-text p strong{color:var(--ink);font-weight:600}
+  .about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .about-tags span{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;color:var(--navy);border:1px solid var(--line);padding:8px 15px;border-radius:2px;background:var(--cream)}
+
+  .about-sign{position:relative;aspect-ratio:4/5;padding:16px}
+  .about-sign .frame{
+    position:relative;width:100%;height:100%;
+    background:linear-gradient(160deg,var(--wood),#241811);
+    border:6px solid var(--brass);box-shadow:inset 0 0 0 2px var(--navy-3),0 20px 50px rgba(0,0,0,.3);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--cream);text-align:center;padding:34px;overflow:hidden;
+  }
+  .about-sign .frame::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:var(--pole);background-size:auto 100%;opacity:.9}
+  .about-sign .frame::after{content:"";position:absolute;bottom:0;left:0;right:0;height:14px;background:var(--pole);background-size:auto 100%;opacity:.9}
+  .about-sign .oval{
+    border:2px solid var(--brass-2);border-radius:50%;padding:26px 30px;position:relative;
+  }
+  .about-sign .oval .script{font-size:2.4rem;color:var(--brass-2);line-height:.9;display:block}
+  .about-sign .oval b{font-family:'Alfa Slab One',serif;font-size:1.1rem;letter-spacing:.06em;color:var(--cream);display:block;margin-top:8px}
+  .about-sign .oval small{font-family:'Barlow Semi Condensed',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.64rem;color:var(--brass-2);display:block;margin-top:6px}
+  .about-sign .est{font-family:'Barlow Semi Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--muted-cream)}
+
+  #opinie{background:var(--navy);color:var(--cream);position:relative}
+  #opinie .sec-head h2{color:var(--cream)}
+  #opinie .sec-head p{color:var(--muted-cream)}
+  #opinie .sec-head .script{color:var(--brass-2)}
+  #opinie .label{color:var(--brass-2)}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{background:var(--navy-2);border:1px solid var(--line-cream);border-top:3px solid var(--brass);padding:28px 26px;position:relative;transition:.25s}
+  .review:hover{transform:translateY(-3px);background:#263c53}
+  .review .st{color:var(--brass-2);letter-spacing:3px;margin-bottom:12px}
+  .review p{color:var(--cream);font-size:1.02rem;margin-bottom:20px;font-weight:400}
+  .review .who{display:flex;align-items:center;gap:12px}
+  .review .avatar{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Alfa Slab One',serif;font-size:.95rem;color:var(--brass-2);background:var(--navy-3)}
+  .review .who b{display:block;font-weight:600}
+  .review .who span{font-size:.84rem;color:var(--muted-cream)}
+
+  .cta-strip{background:var(--bordo);color:var(--cream);text-align:center;position:relative;overflow:hidden;border-top:3px solid var(--brass);border-bottom:3px solid var(--brass)}
+  .cta-strip::before,.cta-strip::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:var(--pole);background-size:100% 70px;opacity:.8}
+  .cta-strip::before{left:0}
+  .cta-strip::after{right:0}
+  .cta-strip .script{color:var(--brass-2);font-size:1.8rem;transform:rotate(-2deg);display:inline-block}
+  .cta-strip h2{color:var(--cream);font-size:clamp(2.2rem,5vw,3.5rem);margin:6px 0 16px;text-shadow:2px 2px 0 rgba(0,0,0,.3)}
+  .cta-strip p{color:rgba(239,228,203,.9);max-width:52ch;margin:0 auto 30px}
+  .cta-strip .btn{background:var(--brass);border-color:var(--brass);color:var(--navy-3);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .cta-strip .btn:hover{background:var(--brass-2);border-color:var(--brass-2)}
+
+  footer{background:var(--navy-3);color:var(--cream);padding:74px 24px 26px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:44px}
+  .foot-grid h4{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2);margin-bottom:18px}
+  .foot-brand .brand{margin-bottom:16px}
+  .foot-brand .brand .bt b{color:var(--cream)}
+  .foot-brand p{color:var(--muted-cream);max-width:34ch}
+  .foot-list{display:flex;flex-direction:column;gap:10px}
+  .foot-list a,.foot-list span{color:var(--muted-cream);transition:.2s}
+  .foot-list a:hover{color:var(--brass-2)}
+  .hours-row{display:flex;justify-content:space-between;gap:16px}
+  .hours-row .d{color:var(--muted-cream)}
+  .hours-row .t{color:var(--cream)}
+  .hours-row .closed{color:var(--bordo-2);font-style:italic}
+  .map-ph{
+    aspect-ratio:16/11;border:2px solid var(--brass);
+    background:
+      linear-gradient(rgba(16,27,38,.5),rgba(16,27,38,.5)),
+      repeating-linear-gradient(0deg,var(--navy-2) 0 22px,var(--navy) 22px 23px),
+      repeating-linear-gradient(90deg,var(--navy-2) 0 22px,var(--navy) 22px 23px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    color:var(--muted-cream);text-align:center;padding:20px;
+  }
+  .map-ph .pin{color:var(--brass-2);font-size:1.6rem}
+  .map-ph small{color:var(--muted-cream);font-size:.76rem;font-style:italic}
+  .foot-bottom{
+    max-width:var(--maxw);margin:52px auto 0;padding-top:22px;border-top:1px solid var(--line-cream);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:.84rem;color:var(--muted-cream);
+  }
+  .credit{font-style:italic;letter-spacing:.04em}
+  .credit b{color:var(--cream);font-weight:600}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.75s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .about-sign{max-width:400px;margin:0 auto}
+    .reviews{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+    .foot-map{grid-column:1/-1}
+    .feature{grid-template-columns:auto 1fr;gap:20px}
+    .feature .fprice{grid-column:1/-1;text-align:left;padding-left:2px}
+  }
+  @media(max-width:640px){
+    section{padding:66px 20px}
+    .hero{padding:120px 30px 60px}
+    nav.top{display:none}
+    nav.top.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:var(--navy);padding:24px;gap:18px;border-bottom:3px solid var(--brass);
+    }
+    nav.top.open a{color:var(--cream)}
+    .burger{display:flex}
+    .menu-inner{padding:22px 18px}
+    .svc{grid-template-columns:1fr auto;gap:10px 14px}
+    .svc-idx{display:none}
+    .feature{grid-template-columns:1fr;text-align:left}
+    .feature .ficon{margin-top:10px}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a href="#top" class="brand" aria-label="Retro House Barber Shop — strona główna">
+    <span class="emblem">R</span>
+    <span class="bt"><b>RETRO HOUSE</b><small>Barber Shop · Łódź</small></span>
+  </a>
+  <nav class="top" id="nav">
+    <a href="#uslugi">Usługi</a>
+    <a href="#o-salonie">O salonie</a>
+    <a href="#opinie">Opinie</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="https://booksy.com/pl-pl/148086_retro-house-barber-shop-by-dawid-hovhannisyan_barber-shop_23280_lodz" target="_blank" rel="noopener" class="btn nav-cta">Zarezerwuj</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="top">
+  <span class="pole l" aria-hidden="true"></span>
+  <span class="pole r" aria-hidden="true"></span>
+  <div class="hero-inner reveal in">
+    <div class="kicker"><span>Ks. Jana Długosza 21/23 · Łódź</span></div>
+    <div class="script-top">fryzjer w prawdziwym</div>
+    <h1>STYLU RETRO</h1>
+    <p class="lead">Klasyczna atmosfera tradycyjnego barbera i nowoczesne podejście do rzemiosła. Ostra brzytwa, ciepły ręcznik i klimat starych barber shopów — tak, jak być powinno.</p>
+    <div class="hero-actions">
+      <a href="https://booksy.com/pl-pl/148086_retro-house-barber-shop-by-dawid-hovhannisyan_barber-shop_23280_lodz" target="_blank" rel="noopener" class="btn">Zarezerwuj wizytę</a>
+      <a href="#uslugi" class="btn btn-ghost">Zobacz cennik</a>
+    </div>
+    <div class="hero-est">Tradycja &amp; nowoczesność</div>
+  </div>
+</section>
+
+<div class="stripe-bar" aria-hidden="true"></div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="script">nasz cennik</span>
+      <h2>Usługi i ceny</h2>
+      <p>Klasyka barberskiego rzemiosła w retro wydaniu. Poniższe ceny mają charakter orientacyjny — aktualny cennik znajdziesz w rezerwacji online.</p>
+    </div>
+
+    <div class="menu-board reveal">
+      <div class="menu-inner">
+        <div class="svc">
+          <div class="svc-idx">01</div>
+          <div class="svc-left">
+            <h3>Strzyżenie</h3>
+            <p>Klasyczne cięcie z konsultacją i stylizacją, w prawdziwym barberskim wydaniu.</p>
+          </div>
+          <div class="svc-right"><span class="svc-price">60–80 zł</span><span class="svc-time">strzyżenie włosów</span></div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-idx">02</div>
+          <div class="svc-left">
+            <h3>Strzyżenie + broda</h3>
+            <p>Fryzura i zarost dopięte w jednym ustawieniu, z wykończeniem brzytwą.</p>
+          </div>
+          <div class="svc-right"><span class="svc-price">120 zł</span><span class="svc-time">włosy i broda</span></div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-idx">03</div>
+          <div class="svc-left">
+            <h3>Pakiet premium</h3>
+            <p>Pełny rytuał: strzyżenie, broda, gorący ręcznik i pielęgnacja — bez pośpiechu.</p>
+          </div>
+          <div class="svc-right"><span class="svc-price">160–180 zł</span><span class="svc-time">pełny serwis</span></div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-idx">04</div>
+          <div class="svc-left">
+            <h3>Poprawka</h3>
+            <p>Szybkie odświeżenie konturów między pełnymi wizytami.</p>
+          </div>
+          <div class="svc-right"><span class="svc-price">20 zł</span><span class="svc-time">kontury / grzywka</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <span class="fbadge">Nasz unikat</span>
+      <div class="ficon" aria-hidden="true">👨‍👦</div>
+      <div class="fbody">
+        <span class="script">wizyta we dwóch</span>
+        <h3>Tata + Syn</h3>
+        <p>Wspólna wizyta ojca i syna — dwa strzyżenia, jedna świetna tradycja. Uczymy najmłodszych, że barber shop to miejsce, do którego wraca się przez pokolenia.</p>
+      </div>
+      <div class="fprice">
+        <b>Zapytaj o cenę</b>
+        <span>szczegóły w Booksy</span>
+      </div>
+    </div>
+
+    <p class="price-note">Ceny orientacyjne — pełny cennik i dostępność terminów znajdziesz w systemie rezerwacji Booksy.</p>
+  </div>
+</section>
+
+<section id="o-salonie">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="label">O salonie</span>
+      <span class="script">witaj w Retro House</span>
+      <h2>Barber shop w starym, dobrym stylu</h2>
+      <p>RETRO HOUSE to fryzjer w prawdziwym stylu retro — miejsce, w którym klasyczna atmosfera tradycyjnego barbera spotyka się z nowoczesnym podejściem do rzemiosła. Ciemne drewno, mosiądz, barber pole przy drzwiach i ta charakterystyczna nutka Ameryki lat 30–50.</p>
+      <p>Salon prowadzi <strong>Dawid Hovhannisyan</strong> — z dbałością o detal, ostrą brzytwą i szacunkiem do klasyki. Tu nie chodzi tylko o fryzurę; chodzi o rytuał, spokój i chwilę w klimacie, którego dziś już się nie spotyka.</p>
+      <p>Stawiamy na to, co w barberstwie najlepsze: <strong>tradycyjne techniki</strong> i <strong>nowoczesne wykończenie</strong>. Wpadasz raz — wracasz na stałe.</p>
+
+      <div class="about-tags">
+        <span>Klasyczne strzyżenie</span>
+        <span>Golenie brzytwą</span>
+        <span>Pielęgnacja brody</span>
+        <span>Gorący ręcznik</span>
+        <span>Tata + Syn</span>
+      </div>
+    </div>
+
+    <div class="about-sign reveal">
+      <div class="frame">
+        <span class="est">— Est. Łódź —</span>
+        <div class="oval">
+          <span class="script">Retro House</span>
+          <b>BARBER SHOP</b>
+          <small>Styl · Tradycja · Klasa</small>
+        </div>
+        <span class="est">— Długosza 21/23 —</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opinie">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="label">Opinie</span>
+      <span class="script">co mówią klienci</span>
+      <h2>Głosy z fotela</h2>
+      <p>Kilka słów od mężczyzn, którzy usiedli w naszym retro fotelu.</p>
+    </div>
+
+    <div class="reviews">
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Klimat starego, dobrego barber shopu w najlepszym wydaniu. Strzyżenie i broda zrobione po mistrzowsku, a atmosfera sprawia, że nie chce się wychodzić.</p>
+        <div class="who"><div class="avatar">MK</div><div><b>Marek K.</b><span>Stały klient</span></div></div>
+      </div>
+
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Golenie brzytwą z gorącym ręcznikiem to prawdziwy rytuał. Tradycyjne techniki, a efekt nowoczesny i dokładny. Dawid zna się na rzeczy jak mało kto.</p>
+        <div class="who"><div class="avatar">TW</div><div><b>Tomasz W.</b><span>Poleca znajomym</span></div></div>
+      </div>
+
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Byliśmy z synem na wizycie „Tata + Syn” i było super. Mały ostrzyżony bez stresu, ja przy okazji odświeżony. Fajna, rodzinna tradycja.</p>
+        <div class="who"><div class="avatar">PZ</div><div><b>Paweł Z.</b><span>Tata + Syn</span></div></div>
+      </div>
+
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Retro klimat, ciepłe drewno i mosiądz — miejsce z charakterem. Do tego fachowe podejście i efekt zawsze na medal. Nie zamienię na żadną sieciówkę.</p>
+        <div class="who"><div class="avatar">KJ</div><div><b>Krzysztof J.</b><span>Klient od lat</span></div></div>
+      </div>
+
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Klasyka spotyka nowoczesność. Precyzyjne strzyżenie, świetna rozmowa i porządna dawka barberskiego stylu. Najlepszy retro barber w okolicy.</p>
+        <div class="who"><div class="avatar">AS</div><div><b>Adam S.</b><span>Poleca znajomym</span></div></div>
+      </div>
+
+      <div class="review reveal">
+        <div class="st">★★★★★</div>
+        <p>Rezerwacja online, wizyta o czasie, zero pośpiechu. Broda wymodelowana idealnie, a klimat miejsca robi robotę. Wracam regularnie i polecam każdemu.</p>
+        <div class="who"><div class="avatar">RM</div><div><b>Robert M.</b><span>Stały klient</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap reveal">
+    <span class="script">wpadnij do nas</span>
+    <h2>Zarezerwuj wizytę w Retro House</h2>
+    <p>Wybierz usługę i dogodną godzinę online — resztę zostaw nam. Klasyczny styl, nowoczesne wykończenie.</p>
+    <a href="https://booksy.com/pl-pl/148086_retro-house-barber-shop-by-dawid-hovhannisyan_barber-shop_23280_lodz" target="_blank" rel="noopener" class="btn">Zarezerwuj wizytę</a>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="emblem">R</span>
+        <span class="bt"><b>RETRO HOUSE</b><small style="color:var(--brass-2)">Barber Shop · Łódź</small></span>
+      </div>
+      <p>Fryzjer w prawdziwym stylu retro — klasyczna atmosfera tradycyjnego barbera i nowoczesne podejście.</p>
+    </div>
+
+    <div>
+      <h4>Kontakt</h4>
+      <div class="foot-list">
+        <span>ul. ks. Jana Długosza 21/23</span>
+        <span>91-083 Łódź</span>
+        <a href="tel:+48732313329">732 313 329</a>
+        <a href="https://booksy.com/pl-pl/148086_retro-house-barber-shop-by-dawid-hovhannisyan_barber-shop_23280_lodz" target="_blank" rel="noopener">Rezerwacja online →</a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Godziny</h4>
+      <div class="foot-list" style="gap:9px">
+        <div class="hours-row"><span class="d">Pon – Pt</span><span class="t">8:00 – 18:00</span></div>
+        <div class="hours-row"><span class="d">Sobota</span><span class="t">8:00 – 14:00</span></div>
+        <div class="hours-row"><span class="d">Niedziela</span><span class="closed">Zamknięte</span></div>
+      </div>
+    </div>
+
+    <div class="foot-map">
+      <h4>Dojazd</h4>
+      <div class="map-ph">
+        <div class="pin">📍</div>
+        <div>ul. Długosza 21/23, Łódź</div>
+        <small>Mapa — miejsce na osadzenie Google Maps</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <div>© 2026 Retro House Barber Shop · Wszelkie prawa zastrzeżone</div>
+    <div class="credit">Projekt: <b>Stronnica</b> — szkic propozycji</div>
+  </div>
+</footer>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
